@@ -1,0 +1,101 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Cooper Mills",
+    "theme_version": "1.0.0",
+    "theme_author": "Cooper Mills",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo (dark — for header)",
+        "info": "Recommended: 300×100px PNG with transparent background. Shown on the light header bar."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_footer",
+        "label": "Logo (cream — for footer)",
+        "info": "Recommended: 300×100px PNG with transparent background. Shown on the dark footer."
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Accent colour (cherry)",
+        "default": "#C0392B"
+      }
+    ]
+  },
+  {
+    "name": "Announcement Bar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement text",
+        "default": "Made by us, thrifted for you"
+      },
+      {
+        "type": "text",
+        "id": "announcement_accent",
+        "label": "Announcement accent text (shown in cherry)",
+        "default": "New Archive finds drop every Thursday"
+      }
+    ]
+  },
+  {
+    "name": "Homepage",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "hero_image",
+        "label": "Hero background image",
+        "info": "Full-width hero. Recommended: 1800×1000px. If not set, a gradient placeholder is shown."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat_tees_image",
+        "label": "Category tile — Tees & Hats",
+        "info": "Recommended: 800×760px."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat_denim_image",
+        "label": "Category tile — Denim",
+        "info": "Recommended: 800×760px."
+      },
+      {
+        "type": "image_picker",
+        "id": "cat_archive_image",
+        "label": "Category tile — The Archive",
+        "info": "Recommended: 800×760px."
+      },
+      {
+        "type": "image_picker",
+        "id": "archive_band_image",
+        "label": "Archive band — left image",
+        "info": "Recommended: 1000×880px."
+      },
+      {
+        "type": "image_picker",
+        "id": "editorial_image",
+        "label": "Editorial split — right image",
+        "info": "Recommended: 1000×920px."
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram URL"
+      }
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+{% comment %} Cooper Mills — Lookbook page {% endcomment %}
+
+<!-- ══ Cover ══════════════════════════════════════════════════ -->
+<section class="lookbook-cover">
+  <div class="lookbook-cover__bg">
+    {% if section.settings.cover_image %}
+      <img src="{{ section.settings.cover_image | img_url: '1800x' }}" alt="Cooper Mills Fall Lookbook 2026" loading="eager">
+      <div style="position:absolute;inset:0;background:rgba(33,29,23,0.28);"></div>
+    {% endif %}
+  </div>
+  <div class="lookbook-cover__content">
+    <div class="eyebrow eyebrow--light">The Fall Lookbook · 2026</div>
+    <h1 class="lookbook-cover__title">Worn In,<br><em>Out West.</em></h1>
+    <p class="lookbook-cover__body">Dust roads, denim, and the kind of light that only shows up at golden hour. Shot on location across the high desert.</p>
+  </div>
+</section>
+
+<!-- ══ Spread 1 — Denim ════════════════════════════════════ -->
+<section class="lookbook-spread">
+  <div class="lookbook-spread__img" style="background:linear-gradient(155deg,#5C6A82 0%,#2E3850 100%);">
+    {% if section.settings.spread1_image %}
+      <img src="{{ section.settings.spread1_image | img_url: '1200x' }}" alt="The selvedge, day three" loading="lazy">
+    {% endif %}
+    <div class="img-cap">
+      <div class="img-cap__label">The selvedge, day three</div>
+      <div class="img-cap__sub">Selvedge Straight Jean</div>
+    </div>
+  </div>
+  <div class="lookbook-spread__content">
+    <div class="eyebrow">Chapter One</div>
+    <h2 class="lookbook-spread__title">Denim that keeps a diary.</h2>
+    <p class="lookbook-spread__body">Raw selvedge starts stiff and dark and slowly becomes a record of where you've been — the whiskers at the hip, the honeycombs behind the knee. We don't pre-distress a thing. That part's yours.</p>
+    <div class="lookbook-spread__cta">
+      <a href="/collections/denim" class="text-link">
+        Shop the denim
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Full Bleed Quote ════════════════════════════════════ -->
+<section class="lookbook-full">
+  <div class="lookbook-full__bg">
+    {% if section.settings.full_image %}
+      <img src="{{ section.settings.full_image | img_url: '1800x' }}" alt="On location · High desert" loading="lazy">
+      <div style="position:absolute;inset:0;background:rgba(33,29,23,0.35);"></div>
+    {% endif %}
+  </div>
+  <div class="img-top-tag">On location · High desert</div>
+  <div class="lookbook-full__quote">
+    "The best jacket you own is the one that already looks ten years old."
+  </div>
+</section>
+
+<!-- ══ Spread 2 — Layers ═══════════════════════════════════ -->
+<section class="lookbook-spread">
+  <div class="lookbook-spread__content" style="order:-1;">
+    <div class="eyebrow">Chapter Two</div>
+    <h2 class="lookbook-spread__title">Layers for the cooling months.</h2>
+    <p class="lookbook-spread__body">Brushed flannel over a garment-dyed tee, a chore coat thrown on at dusk. Earthy, easy, and warm enough for the drive home with the windows down.</p>
+    <div class="lookbook-spread__cta">
+      <a href="/collections/outerwear" class="text-link">
+        Shop outerwear
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="lookbook-spread__img" style="background:linear-gradient(155deg,#9A5238 0%,#5E3526 100%);">
+    {% if section.settings.spread2_image %}
+      <img src="{{ section.settings.spread2_image | img_url: '1200x' }}" alt="Chore coat, golden hour" loading="lazy">
+    {% endif %}
+    <div class="img-cap">
+      <div class="img-cap__label">Chore coat, golden hour</div>
+      <div class="img-cap__sub">Duck Canvas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Triptych ════════════════════════════════════════════ -->
+<section class="lookbook-triptych">
+
+  <div class="lookbook-triptych__panel" style="background:linear-gradient(155deg,#C6B89C 0%,#988A6C 100%);">
+    {% if section.settings.triptych1_image %}
+      <img src="{{ section.settings.triptych1_image | img_url: '800x' }}" alt="Merino, in oat" loading="lazy">
+    {% endif %}
+    <div class="img-cap"><div class="img-cap__label">Merino, in oat</div></div>
+  </div>
+
+  <div class="lookbook-triptych__panel" style="background:linear-gradient(155deg,#46546E 0%,#28324A 100%);">
+    {% if section.settings.triptych2_image %}
+      <img src="{{ section.settings.triptych2_image | img_url: '800x' }}" alt="Type III, raw" loading="lazy">
+    {% endif %}
+    <div class="img-cap"><div class="img-cap__label">Type III, raw</div></div>
+  </div>
+
+  <div class="lookbook-triptych__panel" style="background:linear-gradient(155deg,#B7AB8E 0%,#8C8065 100%);">
+    {% if section.settings.triptych3_image %}
+      <img src="{{ section.settings.triptych3_image | img_url: '800x' }}" alt="Wool trouser" loading="lazy">
+    {% endif %}
+    <div class="img-cap"><div class="img-cap__label">Wool trouser</div></div>
+  </div>
+
+</section>
+
+<!-- ══ Closing CTA ════════════════════════════════════════= -->
+<section class="lookbook-cta">
+  <div class="eyebrow" style="justify-content:center;">The whole edit</div>
+  <h2 class="lookbook-cta__title">Shop the Fall Collection</h2>
+  <a href="/collections/all" class="btn btn--dark btn--lg">Browse all clothing</a>
+</section>

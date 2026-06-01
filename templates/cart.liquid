@@ -1,0 +1,130 @@
+{% comment %} Cooper Mills — Cart page {% endcomment %}
+
+{% if cart.item_count == 0 %}
+
+  <div class="cart-empty-page">
+    <div class="cart-empty-page__title">Your bag is empty</div>
+    <p class="cart-empty-page__text">Buy well, buy once. Let's find something worth keeping.</p>
+    <a href="/collections/all" class="btn btn--dark btn--lg">Shop the collection</a>
+  </div>
+
+{% else %}
+
+  <div class="cart-page">
+    <h1 class="cart-page__title">Checkout</h1>
+
+    <form action="/cart" method="post" id="cart-form">
+      <div class="cart-page__layout">
+
+        <!-- ── Items ───────────────────────────────────── -->
+        <div>
+          <div style="border-top:1px solid var(--line);">
+            {% for item in cart.items %}
+              <div class="cart-page__item">
+                <a href="{{ item.url }}" class="cart-page__item-img">
+                  {% if item.image %}
+                    <img src="{{ item.image | img_url: '200x' }}" alt="{{ item.title | escape }}" loading="lazy">
+                  {% else %}
+                    <div style="background:var(--ecru);width:100%;height:100%;"></div>
+                  {% endif %}
+                </a>
+                <div class="cart-page__item-info">
+                  <div class="cart-page__item-header">
+                    <a href="{{ item.url }}" class="cart-page__item-name" style="color:var(--ink);">{{ item.product_title }}</a>
+                    <div class="cart-page__item-price">{{ item.line_price | money_without_trailing_zeros }}</div>
+                  </div>
+                  {% unless item.variant_title == 'Default Title' %}
+                    <div class="cart-page__item-meta">{{ item.variant_title }}</div>
+                  {% endunless %}
+                  <div class="cart-page__item-footer">
+                    <div class="stepper" style="height:32px;">
+                      <button
+                        type="button"
+                        class="stepper__btn"
+                        data-key="{{ item.key }}"
+                        data-qty="{{ item.quantity | minus: 1 }}"
+                        onclick="updateCartItem('{{ item.key }}', {{ item.quantity | minus: 1 }})"
+                        aria-label="Decrease quantity"
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
+                      </button>
+                      <span class="stepper__qty" id="qty-{{ item.key | replace: ':', '-' }}">{{ item.quantity }}</span>
+                      <button
+                        type="button"
+                        class="stepper__btn"
+                        onclick="updateCartItem('{{ item.key }}', {{ item.quantity | plus: 1 }})"
+                        aria-label="Increase quantity"
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      class="cart-page__remove-btn"
+                      onclick="updateCartItem('{{ item.key }}', 0)"
+                    >Remove</button>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- ── Order Summary ─────────────────────────── -->
+        <aside class="order-summary">
+          <div class="order-summary__title">Order summary</div>
+
+          <div class="order-row">
+            <span>Subtotal &middot; {{ cart.item_count }} {{ cart.item_count | pluralize: 'item', 'items' }}</span>
+            <span class="order-row__val">{{ cart.total_price | money_without_trailing_zeros }}</span>
+          </div>
+          <div class="order-row">
+            <span>Shipping</span>
+            <span class="order-row__val">
+              {% if cart.total_price >= 15000 %}Free{% else %}Calculated at checkout{% endif %}
+            </span>
+          </div>
+          <div class="order-row">
+            <span>Taxes</span>
+            <span class="order-row__val">Calculated at checkout</span>
+          </div>
+
+          <div class="order-total-row">
+            <span class="order-total-label">Total</span>
+            <span class="order-total-price">{{ cart.total_price | money_without_trailing_zeros }}</span>
+          </div>
+
+          <a href="/checkout" class="btn btn--primary btn--lg btn--full" style="margin-top:20px;display:flex;">
+            Proceed to Checkout
+          </a>
+
+          {% if cart.total_price < 15000 %}
+            <div style="font-family:var(--sans);font-size:12px;color:var(--cherry);margin-top:14px;text-align:center;">
+              Add {{ 15000 | minus: cart.total_price | money_without_trailing_zeros }} more for free shipping.
+            </div>
+          {% endif %}
+
+          <div class="order-guarantee">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4 1.3 6-5.4-3-5.4 3 1.3-6-4.5-4 6-.7z"/></svg>
+            Built to last · 30-day returns
+          </div>
+        </aside>
+
+      </div>
+    </form>
+  </div>
+
+{% endif %}
+
+<script>
+function updateCartItem(key, qty) {
+  fetch('/cart/change.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ id: key, quantity: qty })
+  })
+    .then(function (r) { return r.json(); })
+    .then(function () { window.location.reload(); })
+    .catch(function (e) { console.error('Cart update failed', e); });
+}
+</script>

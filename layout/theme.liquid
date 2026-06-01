@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ page_description | default: shop.description | escape }}">
+  <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body>
+
+<!-- ══ Announcement Bar ══════════════════════════════════════ -->
+<div class="announce-bar">
+  {{ settings.announcement_text | default: 'Made by us, thrifted for you' }}
+  &nbsp;·&nbsp;
+  <span class="announce-bar__accent">{{ settings.announcement_accent | default: 'New Archive finds drop every Thursday' }}</span>
+</div>
+
+<!-- ══ Site Header ═══════════════════════════════════════════ -->
+<header class="site-header" id="site-header">
+  <div class="site-header__bar">
+
+    <!-- Left nav -->
+    <nav class="site-header__nav site-header__nav--left" aria-label="Primary navigation left">
+      <a href="/collections/all" class="nav-item{% if request.path contains '/collections' and request.path == '/collections/all' %} is-active{% endif %}">Shop</a>
+      <a href="/collections/denim" class="nav-item{% if request.path contains '/collections/denim' %} is-active{% endif %}">Denim</a>
+      <a href="/collections/the-archive" class="nav-item{% if request.path contains '/collections/the-archive' %} is-active{% endif %}">The Archive</a>
+    </nav>
+
+    <!-- Centered logo -->
+    <a href="/" class="site-header__logo" aria-label="{{ shop.name }} — home">
+      {% if settings.logo %}
+        <img src="{{ settings.logo | img_url: '300x' }}" alt="{{ shop.name }}" class="logo-img">
+      {% else %}
+        {{ 'logo-dark.png' | asset_url | img_tag: shop.name, 'logo-img', loading: 'eager', style: 'height:64px;width:auto;' }}
+      {% endif %}
+    </a>
+
+    <!-- Right nav -->
+    <div class="site-header__nav site-header__nav--right">
+      <a href="/pages/lookbook" class="nav-item{% if request.path contains '/pages/lookbook' %} is-active{% endif %}">Lookbook</a>
+      <a href="/pages/about" class="nav-item{% if request.path contains '/pages/about' %} is-active{% endif %}">About</a>
+
+      <button class="icon-btn" id="search-toggle" aria-label="Search" aria-expanded="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 105.2 11.7L21 20"/></svg>
+      </button>
+
+      <div class="cart-btn-wrap">
+        <button class="icon-btn" id="cart-toggle" aria-label="Open bag ({{ cart.item_count }} items)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8h12l-1 12H7L6 8z"/>
+            <path d="M9 8a3 3 0 016 0"/>
+          </svg>
+        </button>
+        <span class="cart-count-badge" data-cart-count {% if cart.item_count == 0 %}style="display:none"{% endif %}>{{ cart.item_count }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search dropdown -->
+  <div class="search-bar" id="search-bar" hidden>
+    <form class="search-bar__form" action="/search" method="get" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9081" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 105.2 11.7L21 20"/></svg>
+      <input
+        type="search"
+        name="q"
+        class="search-bar__input"
+        placeholder="Search the catalogue — tees, selvedge, chore coat…"
+        autocomplete="off"
+        id="search-input"
+      >
+      <button type="button" id="search-close" class="icon-btn" aria-label="Close search" style="color:var(--faint);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </form>
+  </div>
+</header>
+
+<!-- ══ Main Content ═══════════════════════════════════════════ -->
+<main id="main-content">
+  {{ content_for_layout }}
+</main>
+
+<!-- ══ Footer ════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+
+      <!-- Brand column -->
+      <div class="site-footer__tagline-col">
+        <div class="site-footer__logo">
+          {% if settings.logo_footer %}
+            <img src="{{ settings.logo_footer | img_url: '240x' }}" alt="{{ shop.name }}">
+          {% else %}
+            {{ 'logo-cream.png' | asset_url | img_tag: shop.name, '', loading: 'lazy', style: 'height:70px;width:auto;' }}
+          {% endif %}
+        </div>
+        <p class="site-footer__tagline">Two things, done well — we design &amp; make our own tees, hats and small-batch goods, and we thrift one-of-a-kind pieces for you. Built to last.</p>
+      </div>
+
+      <!-- Shop column -->
+      <div>
+        <div class="site-footer__col-title">Shop</div>
+        <nav class="site-footer__links">
+          <a href="/collections/tees-hats">T-Shirts</a>
+          <a href="/collections/tees-hats">Hats</a>
+          <a href="/collections/denim">Denim</a>
+          <a href="/collections/the-archive">The Archive · Thrifted</a>
+        </nav>
+      </div>
+
+      <!-- Cooper Mills column -->
+      <div>
+        <div class="site-footer__col-title">Cooper Mills</div>
+        <nav class="site-footer__links">
+          <a href="/pages/about">Our Story</a>
+          <a href="/pages/about">Thrift With Us</a>
+          <a href="/pages/lookbook">Lookbook</a>
+          <a href="/pages/about">Built to Last</a>
+        </nav>
+      </div>
+
+      <!-- Care column -->
+      <div>
+        <div class="site-footer__col-title">Care</div>
+        <nav class="site-footer__links">
+          <a href="/pages/shipping">Shipping &amp; Returns</a>
+          <a href="/pages/size-guide">Size Guide</a>
+          <a href="/pages/contact">Contact</a>
+          <a href="/pages/lookbook">Journal</a>
+        </nav>
+      </div>
+
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="site-footer__copy">&copy; {{ 'now' | date: '%Y' }} Cooper Mills Outfitters &middot; Made well, in Bridgehampton</div>
+      <div class="site-footer__social">
+        <a href="#">Instagram</a>
+        <a href="/pages/lookbook">Journal</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ Cart Overlay ═══════════════════════════════════════════ -->
+<div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+
+<!-- ══ Cart Drawer ════════════════════════════════════════════ -->
+<aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-modal="true" role="dialog">
+  <div class="cart-drawer__header">
+    <div class="cart-drawer__title">
+      Your Bag <span class="cart-drawer__title-count" id="cart-drawer-count">({{ cart.item_count }})</span>
+    </div>
+    <button class="icon-btn cart-drawer__close" id="cart-drawer-close" aria-label="Close bag">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="cart-drawer__body" id="cart-drawer-items">
+    <!-- Populated by JS -->
+    {% if cart.item_count == 0 %}
+      <div class="cart-empty">
+        <div class="cart-empty__title">Your bag is empty</div>
+        <p class="cart-empty__text">Good things are made to last. Start here.</p>
+        <a href="/collections/all" class="btn btn--dark" id="cart-shop-link">Shop the collection</a>
+      </div>
+    {% else %}
+      {% for item in cart.items %}
+        <div class="cart-item" data-key="{{ item.key }}">
+          <a href="{{ item.url }}" class="cart-item__img">
+            {% if item.image %}
+              <img src="{{ item.image | img_url: '200x' }}" alt="{{ item.title | escape }}" loading="lazy">
+            {% endif %}
+          </a>
+          <div class="cart-item__info">
+            <div class="cart-item__header">
+              <a href="{{ item.url }}" class="cart-item__name">{{ item.product_title }}</a>
+              <button class="cart-item__remove" data-key="{{ item.key }}" aria-label="Remove {{ item.product_title }}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            {% unless item.variant_title == 'Default Title' %}
+              <div class="cart-item__meta">{{ item.variant_title }}</div>
+            {% endunless %}
+            <div class="cart-item__footer">
+              <div class="stepper" data-key="{{ item.key }}">
+                <button class="stepper__btn stepper__btn--minus" aria-label="Decrease quantity">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
+                </button>
+                <span class="stepper__qty">{{ item.quantity }}</span>
+                <button class="stepper__btn stepper__btn--plus" aria-label="Increase quantity">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+              <span class="cart-item__price">{{ item.line_price | money_without_trailing_zeros }}</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="cart-drawer__footer" id="cart-drawer-footer" {% if cart.item_count == 0 %}style="display:none"{% endif %}>
+    <div class="cart-drawer__subtotal-row">
+      <span>Subtotal</span>
+      <span class="cart-drawer__subtotal-price" id="cart-subtotal">{{ cart.total_price | money_without_trailing_zeros }}</span>
+    </div>
+    <div class="cart-drawer__tax-note">Shipping &amp; taxes calculated at checkout.</div>
+    <a href="/cart" class="btn btn--primary btn--full">Checkout</a>
+    <button class="cart-drawer__continue" id="cart-continue">Continue shopping</button>
+  </div>
+</aside>
+
+<!-- ══ JavaScript ═════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── Helpers ─────────────────────────────────────────── */
+  function money(cents) {
+    return '$' + Math.round(cents / 100);
+  }
+
+  function qs(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function qsa(sel, ctx) { return (ctx || document).querySelectorAll(sel); }
+
+  /* ── Cart Count ─────────────────────────────────────── */
+  function updateCartCount(count) {
+    qsa('[data-cart-count]').forEach(function (el) {
+      el.textContent = count;
+      el.style.display = count > 0 ? 'flex' : 'none';
+    });
+    var drawerCount = qs('#cart-drawer-count');
+    if (drawerCount) drawerCount.textContent = '(' + count + ')';
+    var toggleBtn = qs('#cart-toggle');
+    if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Open bag (' + count + ' items)');
+  }
+
+  /* ── Cart Drawer ─────────────────────────────────────── */
+  var CartDrawer = {
+    drawer: qs('#cart-drawer'),
+    overlay: qs('#cart-overlay'),
+
+    open: function () {
+      this.drawer.classList.add('is-open');
+      this.overlay.classList.add('is-open');
+      document.body.classList.add('overflow-hidden');
+      this.refresh();
+    },
+
+    close: function () {
+      this.drawer.classList.remove('is-open');
+      this.overlay.classList.remove('is-open');
+      document.body.classList.remove('overflow-hidden');
+    },
+
+    refresh: function () {
+      var self = this;
+      fetch('/cart.js')
+        .then(function (r) { return r.json(); })
+        .then(function (cart) { self.render(cart); })
+        .catch(function (e) { console.error('Cart refresh failed', e); });
+    },
+
+    render: function (cart) {
+      updateCartCount(cart.item_count);
+      var body   = qs('#cart-drawer-items');
+      var footer = qs('#cart-drawer-footer');
+      var subtotal = qs('#cart-subtotal');
+
+      if (cart.item_count === 0) {
+        body.innerHTML = [
+          '<div class="cart-empty">',
+          '  <div class="cart-empty__title">Your bag is empty</div>',
+          '  <p class="cart-empty__text">Good things are made to last. Start here.</p>',
+          '  <a href="/collections/all" class="btn btn--dark">Shop the collection</a>',
+          '</div>'
+        ].join('');
+        if (footer) footer.style.display = 'none';
+      } else {
+        body.innerHTML = cart.items.map(function (item) {
+          var imgHtml = item.featured_image && item.featured_image.url
+            ? '<img src="' + item.featured_image.url.replace('.jpg', '_200x.jpg').replace('.png', '_200x.png').replace('.webp', '_200x.webp') + '" alt="' + (item.title || '') + '" loading="lazy">'
+            : '';
+          var variantMeta = item.variant_title && item.variant_title !== 'Default Title'
+            ? '<div class="cart-item__meta">' + item.variant_title + '</div>'
+            : '';
+          return [
+            '<div class="cart-item" data-key="' + item.key + '">',
+            '  <a href="' + item.url + '" class="cart-item__img">' + imgHtml + '</a>',
+            '  <div class="cart-item__info">',
+            '    <div class="cart-item__header">',
+            '      <a href="' + item.url + '" class="cart-item__name">' + item.product_title + '</a>',
+            '      <button class="cart-item__remove" data-key="' + item.key + '" aria-label="Remove">',
+            '        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+            '      </button>',
+            '    </div>',
+            variantMeta,
+            '    <div class="cart-item__footer">',
+            '      <div class="stepper" data-key="' + item.key + '">',
+            '        <button class="stepper__btn stepper__btn--minus" aria-label="Decrease quantity"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/></svg></button>',
+            '        <span class="stepper__qty">' + item.quantity + '</span>',
+            '        <button class="stepper__btn stepper__btn--plus" aria-label="Increase quantity"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>',
+            '      </div>',
+            '      <span class="cart-item__price">' + money(item.line_price) + '</span>',
+            '    </div>',
+            '  </div>',
+            '</div>'
+          ].join('');
+        }).join('');
+        if (subtotal) subtotal.textContent = money(cart.total_price);
+        if (footer) footer.style.display = 'block';
+        this.bindItemEvents();
+      }
+    },
+
+    bindItemEvents: function () {
+      var self = this;
+      qsa('.cart-item__remove').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          self.changeItem(btn.dataset.key, 0);
+        });
+      });
+      qsa('.stepper').forEach(function (stepper) {
+        var key = stepper.dataset.key;
+        var qtyEl = qs('.stepper__qty', stepper);
+        qs('.stepper__btn--minus', stepper).addEventListener('click', function () {
+          var qty = parseInt(qtyEl.textContent) - 1;
+          self.changeItem(key, Math.max(0, qty));
+        });
+        qs('.stepper__btn--plus', stepper).addEventListener('click', function () {
+          var qty = parseInt(qtyEl.textContent) + 1;
+          self.changeItem(key, qty);
+        });
+      });
+    },
+
+    changeItem: function (key, qty) {
+      var self = this;
+      fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ id: key, quantity: qty })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (cart) { self.render(cart); })
+        .catch(function (e) { console.error('Cart change failed', e); });
+    }
+  };
+
+  /* ── Wire up drawer open/close ───────────────────────── */
+  qs('#cart-toggle').addEventListener('click', function () { CartDrawer.open(); });
+  qs('#cart-overlay').addEventListener('click', function () { CartDrawer.close(); });
+  qs('#cart-drawer-close').addEventListener('click', function () { CartDrawer.close(); });
+  var continueBtn = qs('#cart-continue');
+  if (continueBtn) continueBtn.addEventListener('click', function () { CartDrawer.close(); });
+
+  /* Bind events on initial server-rendered items */
+  CartDrawer.bindItemEvents();
+
+  /* ── Search bar ──────────────────────────────────────── */
+  var searchToggle = qs('#search-toggle');
+  var searchBar    = qs('#search-bar');
+  var searchClose  = qs('#search-close');
+  var searchInput  = qs('#search-input');
+
+  searchToggle.addEventListener('click', function () {
+    var isHidden = searchBar.hidden;
+    searchBar.hidden = !isHidden;
+    searchToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    if (isHidden && searchInput) searchInput.focus();
+  });
+  if (searchClose) {
+    searchClose.addEventListener('click', function () {
+      searchBar.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  /* ── Expose CartDrawer globally (product page needs it) ─ */
+  window.CartDrawer = CartDrawer;
+}());
+</script>
+
+</body>
+</html>

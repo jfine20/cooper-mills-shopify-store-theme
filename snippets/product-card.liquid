@@ -1,0 +1,40 @@
+{% comment %}
+  Renders a product card.
+  Usage: {% render 'product-card', product: product %}
+{% endcomment %}
+
+{% assign badge = '' %}
+{% for tag in product.tags %}
+  {% if tag == 'best-seller' or tag == 'Best seller' %}{% assign badge = 'Best seller' %}{% endif %}
+  {% if tag == 'new' or tag == 'New' %}{% assign badge = 'New' %}{% endif %}
+  {% if tag == 'cooper-mills-made' or tag == 'Cooper Mills made' %}{% assign badge = 'Cooper Mills made' %}{% endif %}
+{% endfor %}
+
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-card__img">
+    {% if product.featured_image %}
+      <img
+        src="{{ product.featured_image | img_url: '600x' }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="600"
+      >
+    {% else %}
+      <div class="product-card__placeholder" style="background: linear-gradient(155deg,#B6A687 0%,#7A6A50 100%);position:absolute;inset:0;"></div>
+    {% endif %}
+    {% if badge != '' %}
+      <span class="product-card__tag">{{ badge }}</span>
+    {% endif %}
+  </div>
+  <div class="product-card__info">
+    <div class="product-card__name">{{ product.title }}</div>
+    <div class="product-card__meta">
+      {%- if product.metafields.custom.color != blank -%}
+        {{ product.metafields.custom.color }}
+      {%- elsif product.variants.first.option1 != 'Default Title' -%}
+        {{ product.variants.first.option1 }}
+      {%- endif -%}
+    </div>
+    <div class="product-card__price">{{ product.price | money_without_trailing_zeros }}</div>
+  </div>
+</a>

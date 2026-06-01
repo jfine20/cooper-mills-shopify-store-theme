@@ -1,0 +1,134 @@
+{% comment %} Cooper Mills — Collection / Shop page {% endcomment %}
+
+{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+
+<div class="collection-page">
+
+  <!-- ── Breadcrumb & Title ───────────────────────────────── -->
+  <div class="collection-head">
+    <div>
+      <div class="collection-breadcrumb">
+        <a href="/collections/all">Shop</a>
+        <span>/</span>
+        <span class="active">
+          {%- if current_tags -%}
+            {{ current_tags | join: ' &amp; ' }}
+          {%- else -%}
+            {{ collection.title }}
+          {%- endif -%}
+        </span>
+      </div>
+      <h1 class="collection-title">
+        {%- if current_tags -%}
+          {{ current_tags | join: ' & ' }}
+        {%- else -%}
+          {{ collection.title }}
+        {%- endif -%}
+      </h1>
+    </div>
+  </div>
+
+  <div class="collection-layout">
+
+    <!-- ── Filter Rail ──────────────────────────────────── -->
+    <aside class="filter-rail">
+
+      <!-- Category links -->
+      <div class="filter-group">
+        <div class="filter-group__label">Category</div>
+        <div class="filter-cats">
+
+          <a href="/collections/all"
+             class="filter-cat-btn{% if collection.handle == 'all' and current_tags == blank %} is-active{% endif %}"
+             style="text-decoration:none;">
+            All Clothing
+            <span class="filter-cat-count">{{ collections.all.all_products_count }}</span>
+          </a>
+
+          {% assign category_collections = 'tees-hats,denim,shirts,knitwear,outerwear,trousers,the-archive' | split: ',' %}
+          {% assign category_labels = 'Tees & Hats,Denim,Shirts,Knitwear,Outerwear,Trousers,The Archive' | split: ',' %}
+          {% for col_handle in category_collections %}
+            {% assign col_obj = collections[col_handle] %}
+            {% if col_obj %}
+              <a href="{{ col_obj.url }}"
+                 class="filter-cat-btn{% if collection.handle == col_handle %} is-active{% endif %}"
+                 style="text-decoration:none;">
+                {{ category_labels[forloop.index0] }}
+                <span class="filter-cat-count">{{ col_obj.products_count }}</span>
+              </a>
+            {% endif %}
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <!-- Fit filter pills -->
+      <div class="filter-group">
+        <div class="filter-group__label">Fit</div>
+        <div class="fit-pills">
+          {% assign fit_tags = 'Classic,Slim,Straight,Tapered,Relaxed' | split: ',' %}
+          {% for fit in fit_tags %}
+            {% assign fit_handle = fit | downcase %}
+            {% if current_tags contains fit_handle %}
+              <a href="{{ collection.url }}" class="fit-pill is-active" style="text-decoration:none;">{{ fit }}</a>
+            {% else %}
+              <a href="{{ collection.url }}/{{ fit_handle }}" class="fit-pill" style="text-decoration:none;">{{ fit }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="filter-note">Free shipping over $150.<br>Built to last, always.</div>
+
+    </aside>
+
+    <!-- ── Results ──────────────────────────────────────── -->
+    <div>
+      <div class="collection-toolbar">
+        <div class="collection-count">
+          {{ collection.products_count }} {{ collection.products_count | pluralize: 'piece', 'pieces' }}
+        </div>
+
+        <label class="sort-wrap">
+          Sort
+          <div class="sort-inner">
+            <select
+              class="sort-select"
+              onchange="window.location.href = window.location.pathname + '?sort_by=' + this.value"
+              aria-label="Sort products"
+            >
+              <option value="manual"{% if sort_by == 'manual' %} selected{% endif %}>Featured</option>
+              <option value="price-ascending"{% if sort_by == 'price-ascending' %} selected{% endif %}>Price &middot; Low to High</option>
+              <option value="price-descending"{% if sort_by == 'price-descending' %} selected{% endif %}>Price &middot; High to Low</option>
+            </select>
+            <span class="sort-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </div>
+        </label>
+      </div>
+
+      {% if collection.products.size == 0 %}
+        <div class="no-results">
+          <div class="no-results__title">Nothing here yet</div>
+          <div>Try clearing a filter or browsing all clothing.</div>
+        </div>
+      {% else %}
+        <div class="product-grid-3">
+          {% for product in collection.products %}
+            {% render 'product-card', product: product %}
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <div style="text-align:center;margin-top:56px;">
+            {{ paginate | default_pagination }}
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% paginate collection.products by 24 %}{% endpaginate %}

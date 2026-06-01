@@ -1,0 +1,129 @@
+{% comment %} Cooper Mills — About page {% endcomment %}
+
+<!-- ══ Hero ══════════════════════════════════════════════════ -->
+<section class="about-hero">
+  <div class="about-hero__bg">
+    {% if section.settings.hero_image %}
+      <img src="{{ section.settings.hero_image | img_url: '1800x' }}" alt="Cooper Mills — Est. Bridgehampton" loading="eager">
+      <div style="position:absolute;inset:0;background:rgba(33,29,23,0.3);"></div>
+    {% endif %}
+  </div>
+  <div class="about-hero__content">
+    <div class="eyebrow eyebrow--light">Our Story</div>
+    <h1 class="about-hero__title">Buy well, <em>buy once.</em></h1>
+  </div>
+</section>
+
+<!-- ══ Manifesto ═════════════════════════════════════════════ -->
+<section class="about-manifesto">
+  <p class="about-manifesto__text">
+    Cooper Mills does two things, and does them by hand. We design and make our own tees, hats and small-batch goods — and we <span class="about-manifesto__accent">thrift</span> one-of-a-kind vintage for the people who'll wear it next. Two routes to the same idea: buy well, buy once.
+  </p>
+</section>
+
+<!-- ══ How We Make It ════════════════════════════════════════ -->
+<section class="about-split">
+  <div class="about-split__img" style="background:linear-gradient(155deg,#857E63 0%,#4C4734 100%);">
+    {% if section.settings.make_image %}
+      <img src="{{ section.settings.make_image | img_url: '1000x' }}" alt="The cutting table" loading="lazy">
+    {% endif %}
+    <div class="img-top-tag" style="color:rgba(246,241,231,0.85);">Est. — Bridgehampton</div>
+    <div class="img-cap">
+      <div class="img-cap__label">The cutting table</div>
+      <div class="img-cap__sub">Bridgehampton</div>
+    </div>
+  </div>
+  <div class="about-split__content">
+    <div class="eyebrow">How we make it</div>
+    <h2 class="about-split__title">Honest cloth, honest construction.</h2>
+    <p class="about-split__body">Our own line starts with natural fibers and lets them do the work — garment-dyeing tees in small lots, embroidering caps by hand, felling seams the way workwear was built a century ago. Nothing pre-distressed, nothing disposable. Just well-made goods that get better the more you wear them.</p>
+    <div class="about-stats">
+      <div>
+        <div class="about-stat__num">Tees</div>
+        <div class="about-stat__label">&amp; hats, made by us</div>
+      </div>
+      <div>
+        <div class="about-stat__num">1 of 1</div>
+        <div class="about-stat__label">Every thrifted piece</div>
+      </div>
+      <div>
+        <div class="about-stat__num">Years</div>
+        <div class="about-stat__label">Not seasons</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ How We Thrift It ══════════════════════════════════════ -->
+<section class="about-split" style="direction:rtl;">
+  <div class="about-split__content" style="direction:ltr;">
+    <div class="eyebrow">How we thrift it</div>
+    <h2 class="about-split__title">Sourced by hand, just for you.</h2>
+    <p class="about-split__body">We comb estate sales, thrift stores and old workwear suppliers for pieces worth a second life. Then we restore them properly — resewing seams, patching holes and fixing any damage we find, so each piece leaves the shop in better shape than we found it. Looking for a particular era, cut or size? Tell us what you're after and we'll hunt it down, then list it as a one-of-one in The Archive.</p>
+    <div style="margin-top:26px;">
+      <a href="/collections/the-archive" class="text-link" style="direction:ltr;">
+        Browse the Archive
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="about-split__img" style="background:linear-gradient(155deg,#9A5238 0%,#5E3526 100%);direction:ltr;">
+    {% if section.settings.thrift_image %}
+      <img src="{{ section.settings.thrift_image | img_url: '1000x' }}" alt="Thrifted & mended" loading="lazy">
+    {% endif %}
+    <div class="img-top-tag" style="color:rgba(246,241,231,0.85);">The Archive</div>
+    <div class="img-cap">
+      <div class="img-cap__label">Thrifted &amp; mended</div>
+      <div class="img-cap__sub">The Archive</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Values (dark panel) ═══════════════════════════════════ -->
+<section class="about-values">
+  <div class="about-values__inner">
+    <div class="eyebrow eyebrow--pink" style="text-align:center;">What we stand for</div>
+    <div class="about-values__grid">
+
+      <div>
+        <div class="about-value__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-13 14-13 0 8-5 14-14 14-0-3 1-6 4-8"/></svg>
+        </div>
+        <h3 class="about-value__title">We make our own</h3>
+        <p class="about-value__text">Tees, hats and small-batch goods — designed in-house and made in Bridgehampton from natural fibers, garment-dyed in small lots.</p>
+      </div>
+
+      <div>
+        <div class="about-value__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 105.2 11.7L21 20"/></svg>
+        </div>
+        <h3 class="about-value__title">We thrift for you</h3>
+        <p class="about-value__text">We hunt down one-of-a-kind vintage, then resew seams, patch holes and fix any damage — every piece restored before it's sold.</p>
+      </div>
+
+      <div>
+        <div class="about-value__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4 1.3 6-5.4-3-5.4 3 1.3-6-4.5-4 6-.7z"/></svg>
+        </div>
+        <h3 class="about-value__title">We make it last</h3>
+        <p class="about-value__text">Natural fibers, honest construction and proper repairs — we build and restore pieces meant to be kept for years, not seasons.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ Pull Quote ════════════════════════════════════════════ -->
+<section class="about-quote">
+  <div class="about-quote__text">"We'd rather sell you one jacket you wear for a decade than ten you forget by spring."</div>
+  <div class="about-quote__attr">— The Cooper Mills workshop</div>
+</section>
+
+<!-- ══ CTA ════════════════════════════════════════════════════ -->
+<section class="about-cta">
+  <h2 class="about-cta__title">Made to be worn in.</h2>
+  <div class="about-cta__btns">
+    <a href="/collections/all" class="btn btn--primary btn--lg">Shop the collection</a>
+    <a href="/pages/lookbook" class="btn btn--outline btn--lg">See the Lookbook</a>
+  </div>
+</section>

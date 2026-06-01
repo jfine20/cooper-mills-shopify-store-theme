@@ -1,0 +1,396 @@
+{% comment %} Cooper Mills — Product detail page {% endcomment %}
+
+{% assign is_archive = false %}
+{% for tag in product.tags %}
+  {% if tag == 'archive' or tag == 'The Archive' %}{% assign is_archive = true %}{% endif %}
+{% endfor %}
+
+{% assign badge = '' %}
+{% for tag in product.tags %}
+  {% if tag == 'best-seller' or tag == 'Best seller' %}{% assign badge = 'Best seller' %}{% endif %}
+  {% if tag == 'new' or tag == 'New' %}{% assign badge = 'New' %}{% endif %}
+  {% if tag == 'cooper-mills-made' or tag == 'Cooper Mills made' %}{% assign badge = 'Cooper Mills made' %}{% endif %}
+{% endfor %}
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<div class="product-page">
+
+  <!-- ── Breadcrumb ───────────────────────────────────────── -->
+  <div class="product-breadcrumb">
+    <a href="/collections/all">Shop</a>
+    <span>/</span>
+    {% if product.collections.first %}
+      <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>
+      <span>/</span>
+    {% endif %}
+    <span class="active">{{ product.title }}</span>
+  </div>
+
+  <div class="product-layout">
+
+    <!-- ── Gallery ─────────────────────────────────────────── -->
+    <div class="product-gallery">
+
+      <!-- Thumbnails -->
+      {% if product.images.size > 1 %}
+        <div class="product-gallery__thumbs">
+          {% for image in product.images %}
+            <button
+              class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+              data-img-src="{{ image | img_url: '1000x' }}"
+              data-index="{{ forloop.index0 }}"
+              aria-label="View image {{ forloop.index }}"
+            >
+              <img src="{{ image | img_url: '150x' }}" alt="{{ image.alt | default: product.title | escape }}" loading="lazy">
+            </button>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div></div>
+      {% endif %}
+
+      <!-- Main image -->
+      <div class="product-gallery__main">
+        {% if product.featured_image %}
+          <img
+            id="product-main-image"
+            src="{{ product.featured_image | img_url: '1000x' }}"
+            alt="{{ product.featured_image.alt | default: product.title | escape }}"
+            loading="eager"
+          >
+        {% else %}
+          <div style="position:absolute;inset:0;background:linear-gradient(155deg,#B6A687 0%,#7A6A50 100%);"></div>
+        {% endif %}
+        {% if is_archive %}
+          <div class="gallery-tag">The Archive · 1 of 1</div>
+        {% else %}
+          {% if product.collections.first %}
+            <div class="gallery-tag">{{ product.collections.first.title }}</div>
+          {% endif %}
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- ── Product Info ──────────────────────────────────── -->
+    <div class="product-info">
+
+      <!-- Badge -->
+      {% if is_archive %}
+        <div class="product-badge product-badge--archive">One of one — when it's gone, it's gone</div>
+      {% elsif badge != '' %}
+        <div class="product-badge">{{ badge }}</div>
+      {% endif %}
+
+      <h1 class="product-title">{{ product.title }}</h1>
+
+      <div class="product-price-row">
+        <div class="product-price" id="product-price">{{ current_variant.price | money_without_trailing_zeros }}</div>
+        {% if product.metafields.custom.material %}
+          <div class="product-material">{{ product.metafields.custom.material }}</div>
+        {% endif %}
+      </div>
+
+      {% if product.description != blank %}
+        <div class="product-blurb">{{ product.description | strip_html }}</div>
+      {% endif %}
+
+      <!-- Color swatch -->
+      {% if product.options contains 'Color' or product.options contains 'Colour' %}
+        <div class="product-color">
+          <div class="product-color__label">
+            Colour — <strong id="selected-color-label">{{ current_variant.option1 }}</strong>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            {% for variant in product.variants %}
+              {% if variant.option1 != '' %}
+                {% assign prev_color = '' %}
+                {% assign is_first_of_color = true %}
+                {% for prev_variant in product.variants limit: forloop.index0 %}
+                  {% if prev_variant.option1 == variant.option1 %}{% assign is_first_of_color = false %}{% endif %}
+                {% endfor %}
+                {% if is_first_of_color %}
+                  {% assign swatch_color = '#B6A687' %}
+                  {% if product.metafields.custom['swatch_' | append: variant.option1 | handle] %}
+                    {% assign swatch_color = product.metafields.custom['swatch_' | append: variant.option1 | handle] %}
+                  {% endif %}
+                  <div
+                    class="color-swatch{% if variant.option1 == current_variant.option1 %} is-selected{% endif %}"
+                    style="background:{{ swatch_color }};cursor:pointer;"
+                    data-color="{{ variant.option1 | escape }}"
+                    title="{{ variant.option1 | escape }}"
+                    role="button"
+                    tabindex="0"
+                  ></div>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Size selector -->
+      <div class="product-sizes">
+        <div class="size-header">
+          <span class="size-label" id="size-label">Size</span>
+          <span class="size-guide-link">Size guide</span>
+        </div>
+        <div class="size-btns" id="size-btns">
+          {% if is_archive %}
+            <button
+              class="size-btn is-selected"
+              data-variant-id="{{ current_variant.id }}"
+              data-size="{{ current_variant.title }}"
+            >{{ current_variant.title }}</button>
+          {% else %}
+            {% for variant in product.variants %}
+              <button
+                class="size-btn{% if variant.id == current_variant.id %} is-selected{% endif %}"
+                data-variant-id="{{ variant.id }}"
+                data-size="{{ variant.title }}"
+              >{{ variant.title }}</button>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Qty + Add to Bag -->
+      <div class="product-atc-row">
+        <div class="stepper stepper--lg" id="product-stepper">
+          <button class="stepper__btn stepper__btn--minus" id="qty-minus" aria-label="Decrease quantity">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="stepper__qty" id="qty-display">1</span>
+          <button class="stepper__btn stepper__btn--plus" id="qty-plus" aria-label="Increase quantity">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div class="product-atc">
+          <button
+            class="btn btn--primary btn--lg btn--full"
+            id="add-to-bag-btn"
+            data-price="{{ current_variant.price }}"
+          >
+            {% if is_archive %}Add the one-of-one{% else %}Add to bag{% endif %} — <span class="btn-price">{{ current_variant.price | money_without_trailing_zeros }}</span>
+          </button>
+          <input type="hidden" id="variant-id" value="{{ current_variant.id }}">
+        </div>
+      </div>
+
+      <!-- Perks -->
+      <div class="product-perks">
+        <span class="product-perk">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h11v8H3zM14 10h4l3 3v2h-7"/>
+            <circle cx="7" cy="18" r="1.6"/>
+            <circle cx="18" cy="18" r="1.6"/>
+          </svg>
+          Free shipping over $150
+        </span>
+        <span class="product-perk">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4 1.3 6-5.4-3-5.4 3 1.3-6-4.5-4 6-.7z"/></svg>
+          Built to last
+        </span>
+      </div>
+
+      <!-- Details accordion -->
+      <div class="details-accordion">
+        <button class="details-toggle" id="details-toggle" aria-expanded="true">
+          Details &amp; care
+          <svg class="details-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>
+        </button>
+        <ul class="details-list" id="details-content">
+          {% if product.metafields.custom.details %}
+            {% assign details = product.metafields.custom.details | split: '|' %}
+            {% for detail in details %}
+              <li>{{ detail | strip }}</li>
+            {% endfor %}
+          {% else %}
+            {% if product.metafields.custom.material %}
+              <li>{{ product.metafields.custom.material }}</li>
+            {% endif %}
+            <li>{{ product.tags | join: ', ' }}</li>
+          {% endif %}
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Related Products ──────────────────────────────────── -->
+  <section class="related-section">
+    <h2 class="related-title">
+      {% if is_archive %}More from the Archive{% else %}Pairs well with{% endif %}
+    </h2>
+    <div class="product-grid-4">
+      {% assign related_count = 0 %}
+      {% if product.collections.first %}
+        {% for related_product in product.collections.first.products limit: 8 %}
+          {% unless related_product.id == product.id %}
+            {% if related_count < 4 %}
+              {% render 'product-card', product: related_product %}
+              {% assign related_count = related_count | plus: 1 %}
+            {% endif %}
+          {% endunless %}
+        {% endfor %}
+      {% endif %}
+      {% if related_count < 4 %}
+        {% for filler in collections.all.products limit: 8 %}
+          {% unless filler.id == product.id %}
+            {% if related_count < 4 %}
+              {% render 'product-card', product: filler %}
+              {% assign related_count = related_count | plus: 1 %}
+            {% endif %}
+          {% endunless %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </section>
+
+</div>
+
+<!-- ══ Product Page Script ════════════════════════════════════ -->
+<script>
+(function () {
+  var variantData = {{ product.variants | json }};
+  var productPrice = {{ product.price }};
+
+  function money(cents) { return '$' + Math.round(cents / 100); }
+  function qs(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function qsa(sel) { return document.querySelectorAll(sel); }
+
+  var variantInput  = qs('#variant-id');
+  var qtyDisplay    = qs('#qty-display');
+  var sizeLabel     = qs('#size-label');
+  var addBtn        = qs('#add-to-bag-btn');
+  var btnPrice      = qs('.btn-price');
+  var priceEl       = qs('#product-price');
+  var detailsToggle = qs('#details-toggle');
+  var detailsContent = qs('#details-content');
+
+  /* ── Gallery ──────────────────────────────────────────── */
+  qsa('.product-gallery__thumb').forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      qsa('.product-gallery__thumb').forEach(function (t) { t.classList.remove('is-active'); });
+      thumb.classList.add('is-active');
+      var mainImg = qs('#product-main-image');
+      if (mainImg && thumb.dataset.imgSrc) {
+        mainImg.src = thumb.dataset.imgSrc;
+      }
+    });
+  });
+
+  /* ── Size buttons ──────────────────────────────────────── */
+  var selectedVariantId = variantInput ? variantInput.value : null;
+
+  qsa('.size-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      qsa('.size-btn').forEach(function (b) {
+        b.classList.remove('is-selected', 'is-error');
+      });
+      btn.classList.add('is-selected');
+      selectedVariantId = btn.dataset.variantId;
+      if (variantInput) variantInput.value = selectedVariantId;
+
+      if (sizeLabel) {
+        sizeLabel.textContent = 'Size';
+        sizeLabel.classList.remove('is-error');
+      }
+
+      /* Update price for this variant */
+      var matchedVariant = variantData.find(function (v) { return String(v.id) === String(selectedVariantId); });
+      if (matchedVariant) {
+        var qty = parseInt(qtyDisplay ? qtyDisplay.textContent : '1') || 1;
+        if (priceEl) priceEl.textContent = money(matchedVariant.price);
+        if (btnPrice) btnPrice.textContent = money(matchedVariant.price * qty);
+        if (addBtn) addBtn.dataset.price = matchedVariant.price;
+      }
+    });
+  });
+
+  /* ── Qty stepper ───────────────────────────────────────── */
+  function updateBtnPrice() {
+    if (!addBtn || !qtyDisplay) return;
+    var price = parseInt(addBtn.dataset.price) || productPrice;
+    var qty   = parseInt(qtyDisplay.textContent) || 1;
+    if (btnPrice) btnPrice.textContent = money(price * qty);
+  }
+
+  var qtyMinus = qs('#qty-minus');
+  var qtyPlus  = qs('#qty-plus');
+
+  if (qtyMinus) {
+    qtyMinus.addEventListener('click', function () {
+      var current = parseInt(qtyDisplay.textContent) || 1;
+      if (current > 1) { qtyDisplay.textContent = current - 1; updateBtnPrice(); }
+    });
+  }
+  if (qtyPlus) {
+    qtyPlus.addEventListener('click', function () {
+      var current = parseInt(qtyDisplay.textContent) || 1;
+      qtyDisplay.textContent = current + 1;
+      updateBtnPrice();
+    });
+  }
+
+  /* ── Add to bag ────────────────────────────────────────── */
+  if (addBtn) {
+    addBtn.addEventListener('click', function () {
+      if (!selectedVariantId) {
+        if (sizeLabel) {
+          sizeLabel.textContent = 'Please select a size';
+          sizeLabel.classList.add('is-error');
+        }
+        qsa('.size-btn').forEach(function (b) { b.classList.add('is-error'); });
+        return;
+      }
+
+      var qty = parseInt(qtyDisplay ? qtyDisplay.textContent : '1') || 1;
+      addBtn.textContent = 'Adding…';
+      addBtn.disabled = true;
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ id: parseInt(selectedVariantId), quantity: qty })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('Add to cart failed');
+          return r.json();
+        })
+        .then(function () {
+          if (window.CartDrawer) {
+            window.CartDrawer.refresh();
+            window.CartDrawer.open();
+          }
+          /* Restore button */
+          var label = {% if is_archive %}'Add the one-of-one'{% else %}'Add to bag'{% endif %};
+          var priceNow = addBtn.dataset.price;
+          addBtn.innerHTML = label + ' — <span class="btn-price">' + money(parseInt(priceNow) * qty) + '</span>';
+          addBtn.disabled = false;
+        })
+        .catch(function (e) {
+          console.error(e);
+          addBtn.textContent = 'Error — try again';
+          addBtn.disabled = false;
+        });
+    });
+  }
+
+  /* ── Details accordion ─────────────────────────────────── */
+  if (detailsToggle && detailsContent) {
+    detailsToggle.addEventListener('click', function () {
+      var isOpen = detailsContent.style.display !== 'none';
+      detailsContent.style.display = isOpen ? 'none' : 'block';
+      detailsToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      var icon = qs('.details-icon', detailsToggle);
+      if (icon) {
+        icon.innerHTML = isOpen
+          ? '<path d="M12 5v14M5 12h14"/>'
+          : '<path d="M5 12h14"/>';
+      }
+    });
+  }
+}());
+</script>
