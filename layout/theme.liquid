@@ -26,11 +26,18 @@
 <header class="site-header" id="site-header">
   <div class="site-header__bar">
 
-    <!-- Left nav -->
+    <!-- Left nav — edit links in Shopify Admin › Online Store › Navigation › "Header Left" -->
     <nav class="site-header__nav site-header__nav--left" aria-label="Primary navigation left">
-      <a href="/collections/all" class="nav-item{% if request.path contains '/collections' and request.path == '/collections/all' %} is-active{% endif %}">Shop</a>
-      <a href="/collections/denim" class="nav-item{% if request.path contains '/collections/denim' %} is-active{% endif %}">Denim</a>
-      <a href="/collections/the-archive" class="nav-item{% if request.path contains '/collections/the-archive' %} is-active{% endif %}">The Archive</a>
+      {% assign left_nav = linklists['header-left'] %}
+      {% if left_nav.links.size > 0 %}
+        {% for link in left_nav.links %}
+          <a href="{{ link.url }}" class="nav-item{% if link.active %} is-active{% endif %}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="/collections/all" class="nav-item{% if request.path == '/collections/all' %} is-active{% endif %}">Shop</a>
+        <a href="/collections/denim" class="nav-item{% if request.path contains '/collections/denim' %} is-active{% endif %}">Denim</a>
+        <a href="/collections/the-archive" class="nav-item{% if request.path contains '/collections/the-archive' %} is-active{% endif %}">The Archive</a>
+      {% endif %}
     </nav>
 
     <!-- Centered logo -->
@@ -42,10 +49,17 @@
       {% endif %}
     </a>
 
-    <!-- Right nav -->
+    <!-- Right nav — edit links in Shopify Admin › Online Store › Navigation › "Header Right" -->
     <div class="site-header__nav site-header__nav--right">
-      <a href="/pages/lookbook" class="nav-item{% if request.path contains '/pages/lookbook' %} is-active{% endif %}">Lookbook</a>
-      <a href="/pages/about" class="nav-item{% if request.path contains '/pages/about' %} is-active{% endif %}">About</a>
+      {% assign right_nav = linklists['header-right'] %}
+      {% if right_nav.links.size > 0 %}
+        {% for link in right_nav.links %}
+          <a href="{{ link.url }}" class="nav-item{% if link.active %} is-active{% endif %}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="/pages/lookbook" class="nav-item{% if request.path contains '/pages/lookbook' %} is-active{% endif %}">Lookbook</a>
+        <a href="/pages/about" class="nav-item{% if request.path contains '/pages/about' %} is-active{% endif %}">About</a>
+      {% endif %}
 
       <button class="icon-btn" id="search-toggle" aria-label="Search" aria-expanded="false">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 105.2 11.7L21 20"/></svg>
