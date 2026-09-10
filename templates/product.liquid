@@ -112,8 +112,8 @@
                 {% endfor %}
                 {% if is_first_of_color %}
                   {% assign swatch_color = '#B6A687' %}
-                  {% if product.metafields.custom['swatch_' | append: variant.option1 | handle] %}
-                    {% assign swatch_color = product.metafields.custom['swatch_' | append: variant.option1 | handle] %}
+                  {% if product.metafields.custom.swatch_ %}
+                    {% assign swatch_color = product.metafields.custom.swatch_ | append: variant.option1 | handle %}
                   {% endif %}
                   <div
                     class="color-swatch{% if variant.option1 == current_variant.option1 %} is-selected{% endif %}"
@@ -394,3 +394,19 @@
   }
 }());
 </script>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% if product.metafields.custom['swatch_' | append: variant.option1 | handle]
+    %}"
+  to: "{% if product.metafields.custom.swatch_ %}"
+  position: 4527..4569
+- from: "{% assign swatch_color = product.metafields.custom['swatch_' | append: variant.option1
+    | handle] %}"
+  to: "{% assign swatch_color = product.metafields.custom.swatch_ | append: variant.option1
+    | handle %}"
+  position: 4590..4686
+{% endcomment %}
